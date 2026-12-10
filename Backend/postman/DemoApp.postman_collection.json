@@ -1855,3 +1855,1370 @@
               },
               "event": [
                 {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Update invoice",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/invoices/{{invoiceId}}",
+                "description": "Method: PUT\nURL: {{baseUrl}}/api/invoices/{{invoiceId}}\nHeaders:\n- Authorization: Bearer {{accessToken}}\n- Content-Type: application/json\nBody:\n{\n  \"discount\": 50000,\n  \"note\": \"Membership discount\",\n  \"items\": [\n    {\n      \"description\": \"Consultation\",\n      \"quantity\": 1,\n      \"unitPrice\": 200000\n    }\n  ]\n}\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Invoice updated successfully\",\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to update invoice\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"discount\": 50000,\n  \"note\": \"Membership discount\",\n  \"items\": [\n    {\n      \"description\": \"Consultation\",\n      \"quantity\": 1,\n      \"unitPrice\": 200000\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Pay invoice (add payment)",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/invoices/{{invoiceId}}/payments",
+                "description": "Method: POST\nURL: {{baseUrl}}/api/invoices/{{invoiceId}}/payments\nHeaders:\n- Authorization: Bearer {{accessToken}}\n- Content-Type: application/json\nBody:\n{\n  \"amount\": 150000,\n  \"paymentMethod\": \"CASH\",\n  \"reference\": \"RCPT-001\",\n  \"note\": \"Partial payment\"\n}\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Payment added successfully\",\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"amount and paymentMethod are required\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": 150000,\n  \"paymentMethod\": \"CASH\",\n  \"reference\": \"RCPT-001\",\n  \"note\": \"Partial payment\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get invoice payments",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/invoices/{{invoiceId}}/payments",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/invoices/{{invoiceId}}/payments\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Payments retrieved successfully\",\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Invoice not found\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Export invoice PDF",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/invoices/{{invoiceId}}/pdf",
+                "description": "Notes:\n- Returns application/pdf on success\n- Authorization check inside controller\n\nMethod: GET\nURL: {{baseUrl}}/api/invoices/{{invoiceId}}/pdf\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"PDF generated\"\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to export PDF\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get invoices by patient",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/invoices/patient/{{patientId}}",
+                "description": "Notes:\n- Authorization check inside controller\n\nMethod: GET\nURL: {{baseUrl}}/api/invoices/patient/{{patientId}}\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Invoices retrieved successfully\",\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to retrieve invoices\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get unpaid invoices",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/invoices/unpaid?limit=50",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/invoices/unpaid?limit=50\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Unpaid invoices retrieved successfully\",\n  \"data\": [],\n  \"pagination\": {\n    \"limit\": 50\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to retrieve unpaid invoices\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get invoice statistics",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/invoices/statistics?fromDate=2026-01-01&toDate=2026-01-31",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/invoices/statistics?fromDate=2026-01-01&toDate=2026-01-31\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Statistics retrieved successfully\",\n  \"data\": {}\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to retrieve statistics\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "INVENTORY / MEDICINE",
+          "item": [
+            {
+              "name": "Create medicine",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/medicines",
+                "description": "Method: POST\nURL: {{baseUrl}}/api/medicines\nHeaders:\n- Authorization: Bearer {{accessToken}}\n- Content-Type: application/json\nBody:\n{\n  \"name\": \"Paracetamol\",\n  \"group\": \"Analgesic\",\n  \"unit\": \"VIEN\",\n  \"importPrice\": 1000,\n  \"salePrice\": 1500,\n  \"quantity\": 100,\n  \"expiryDate\": \"2026-12-31\"\n}\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Medicine created successfully\",\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Medicine name is required\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Paracetamol\",\n  \"group\": \"Analgesic\",\n  \"unit\": \"VIEN\",\n  \"importPrice\": 1000,\n  \"salePrice\": 1500,\n  \"quantity\": 100,\n  \"expiryDate\": \"2026-12-31\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Update medicine",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/medicines/{{medicineId}}",
+                "description": "Method: PUT\nURL: {{baseUrl}}/api/medicines/{{medicineId}}\nHeaders:\n- Authorization: Bearer {{accessToken}}\n- Content-Type: application/json\nBody:\n{\n  \"salePrice\": 1600,\n  \"quantity\": 120\n}\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Medicine updated successfully\",\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Medicine not found\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"salePrice\": 1600,\n  \"quantity\": 120\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Import medicine",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/medicines/{{medicineId}}/import",
+                "description": "Method: POST\nURL: {{baseUrl}}/api/medicines/{{medicineId}}/import\nHeaders:\n- Authorization: Bearer {{accessToken}}\n- Content-Type: application/json\nBody:\n{\n  \"quantity\": 50,\n  \"importPrice\": 1000\n}\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Medicine imported successfully\",\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Medicine not found\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quantity\": 50,\n  \"importPrice\": 1000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get low stock medicines",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/medicines/low-stock?page=1&limit=10",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/medicines/low-stock?page=1&limit=10\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to get low stock medicines\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get expiring medicines",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/medicines/expiring?days=30",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/medicines/expiring?days=30\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Found 0 medicine(s) expiring within 30 day(s)\",\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to get expiring medicines\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Auto mark expired medicines",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/medicines/auto-mark-expired",
+                "description": "Method: POST\nURL: {{baseUrl}}/api/medicines/auto-mark-expired\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Marked 0 medicine(s) as expired\",\n  \"data\": {\n    \"markedCount\": 0\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to auto-mark expired medicines\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get medicine import history",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/medicines/{{medicineId}}/imports",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/medicines/{{medicineId}}/imports\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to get import history\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get medicine export history",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/medicines/{{medicineId}}/exports",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/medicines/{{medicineId}}/exports\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to get export history\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Mark medicine as expired",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/medicines/{{medicineId}}/mark-expired",
+                "description": "Method: POST\nURL: {{baseUrl}}/api/medicines/{{medicineId}}/mark-expired\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Medicine marked as expired\",\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Medicine not found\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Delete medicine",
+              "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/api/medicines/{{medicineId}}",
+                "description": "Method: DELETE\nURL: {{baseUrl}}/api/medicines/{{medicineId}}\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Medicine removed successfully\",\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Cannot remove medicine with remaining stock\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get all medicines",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/medicines?page=1&limit=10",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/medicines?page=1&limit=10\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to get medicines\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get medicine by ID",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/medicines/{{medicineId}}",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/medicines/{{medicineId}}\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Medicine not found\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ATTENDANCE / SHIFT",
+          "item": [
+            {
+              "name": "Check-in",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/attendance/check-in",
+                "description": "Method: POST\nURL: {{baseUrl}}/api/attendance/check-in\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"CHECK_IN_SUCCESS\",\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"ALREADY_CHECKED_IN_TODAY\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Check-out",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/attendance/check-out",
+                "description": "Method: POST\nURL: {{baseUrl}}/api/attendance/check-out\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"CHECK_OUT_SUCCESS\",\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"MUST_CHECK_IN_FIRST\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get my attendance",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/attendance/my?startDate=2026-02-01&endDate=2026-02-28&limit=30",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/attendance/my?startDate=2026-02-01&endDate=2026-02-28&limit=30\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to get attendance\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Request leave",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/attendance/leave-request",
+                "description": "Method: POST\nURL: {{baseUrl}}/api/attendance/leave-request\nHeaders:\n- Authorization: Bearer {{accessToken}}\n- Content-Type: application/json\nBody:\n{\n  \"date\": \"2026-02-15\",\n  \"leaveType\": \"sick\",\n  \"reason\": \"Fever\"\n}\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"LEAVE_REQUEST_CREATED\",\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"CANNOT_REQUEST_LEAVE_FOR_PAST_DATE\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"date\": \"2026-02-15\",\n  \"leaveType\": \"sick\",\n  \"reason\": \"Fever\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get all attendance",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/attendance?userId={{userId}}&status=PRESENT&limit=100",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/attendance?userId={{userId}}&status=PRESENT&limit=100\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Failed to get attendance\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Update attendance",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/attendance/{{attendanceId}}",
+                "description": "Method: PUT\nURL: {{baseUrl}}/api/attendance/{{attendanceId}}\nHeaders:\n- Authorization: Bearer {{accessToken}}\n- Content-Type: application/json\nBody:\n{\n  \"status\": \"PRESENT\",\n  \"note\": \"Adjusted\",\n  \"checkInTime\": \"2026-02-01T08:00:00Z\",\n  \"checkOutTime\": \"2026-02-01T17:00:00Z\"\n}\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"ATTENDANCE_UPDATED\",\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"ATTENDANCE_NOT_FOUND\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"PRESENT\",\n  \"note\": \"Adjusted\",\n  \"checkInTime\": \"2026-02-01T08:00:00Z\",\n  \"checkOutTime\": \"2026-02-01T17:00:00Z\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get all shifts",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/shifts",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/shifts\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Get shifts failed\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get shift schedule",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/shifts/schedule?startDate=2026-02-01&endDate=2026-02-28",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/shifts/schedule?startDate=2026-02-01&endDate=2026-02-28\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Shift schedule retrieved successfully\",\n  \"data\": {\n    \"totalEntries\": 0\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Invalid date format. Use YYYY-MM-DD\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get shift by ID",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/shifts/{{shiftId}}",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/shifts/{{shiftId}}\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Shift not found\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create shift",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/shifts",
+                "description": "Method: POST\nURL: {{baseUrl}}/api/shifts\nHeaders:\n- Authorization: Bearer {{accessToken}}\n- Content-Type: application/json\nBody:\n{\n  \"name\": \"Morning\",\n  \"startTime\": \"08:00\",\n  \"endTime\": \"12:00\"\n}\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Create shift failed\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Morning\",\n  \"startTime\": \"08:00\",\n  \"endTime\": \"12:00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Update shift",
+              "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/shifts/{{shiftId}}",
+                "description": "Method: PUT\nURL: {{baseUrl}}/api/shifts/{{shiftId}}\nHeaders:\n- Authorization: Bearer {{accessToken}}\n- Content-Type: application/json\nBody:\n{\n  \"name\": \"Morning\",\n  \"startTime\": \"08:00\",\n  \"endTime\": \"12:00\"\n}\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Shift not found\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Morning\",\n  \"startTime\": \"08:00\",\n  \"endTime\": \"12:00\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Delete shift",
+              "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/api/shifts/{{shiftId}}",
+                "description": "Method: DELETE\nURL: {{baseUrl}}/api/shifts/{{shiftId}}\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Shift deleted\"\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Shift not found\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get doctors on duty",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/doctor-shifts/on-duty?shiftId={{shiftId}}&workDate=2026-02-01",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/doctor-shifts/on-duty?shiftId={{shiftId}}&workDate=2026-02-01\nHeaders: (none)\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Missing shiftId or workDate\"\n}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get available shifts",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/doctor-shifts/available?workDate=2026-02-01&specialtyId={{specialtyId}}",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/doctor-shifts/available?workDate=2026-02-01&specialtyId={{specialtyId}}\nHeaders: (none)\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"workDate is required (YYYY-MM-DD)\"\n}"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Assign doctor to shift",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/doctor-shifts",
+                "description": "Method: POST\nURL: {{baseUrl}}/api/doctor-shifts\nHeaders:\n- Authorization: Bearer {{accessToken}}\n- Content-Type: application/json\nBody:\n{\n  \"doctorId\": \"{{doctorId}}\",\n  \"shiftId\": \"{{shiftId}}\",\n  \"workDate\": \"2026-02-01\"\n}\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": 1\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Missing doctorId/shiftId/workDate\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"doctorId\": \"{{doctorId}}\",\n  \"shiftId\": \"{{shiftId}}\",\n  \"workDate\": \"2026-02-01\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get doctor shifts",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/doctor-shifts/doctor/{{doctorId}}",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/doctor-shifts/doctor/{{doctorId}}\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": []\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Get shifts by doctor failed\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Unassign doctor from shift",
+              "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/api/doctor-shifts/{{doctorShiftId}}",
+                "description": "Method: DELETE\nURL: {{baseUrl}}/api/doctor-shifts/{{doctorShiftId}}\nHeaders:\n- Authorization: Bearer {{accessToken}}\n- Content-Type: application/json\nBody:\n{\n  \"cancelReason\": \"Schedule change\"\n}\nSuccess Response Example:\n{\n  \"success\": true,\n  \"message\": \"Doctor unassigned from shift successfully\",\n  \"data\": {\n    \"totalAppointments\": 0\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Assignment not found\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cancelReason\": \"Schedule change\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
+                      "  pm.expect(pm.response.code).to.be.within(200, 299);",
+                      "});",
+                      "const contentType = pm.response.headers.get(\"Content-Type\") || \"\";",
+                      "if (contentType.includes(\"application/json\")) {",
+                      "  pm.test(\"Response is JSON\", function () {",
+                      "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+                      "  });",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Preview shift reschedule",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/doctor-shifts/{{doctorShiftId}}/reschedule-preview",
+                "description": "Method: GET\nURL: {{baseUrl}}/api/doctor-shifts/{{doctorShiftId}}/reschedule-preview\nHeaders:\n- Authorization: Bearer {{accessToken}}\nBody: (none)\nSuccess Response Example:\n{\n  \"success\": true,\n  \"data\": {\n    \"doctorShiftId\": 1,\n    \"affectedAppointments\": 0\n  }\n}\nError Response Example:\n{\n  \"success\": false,\n  \"message\": \"Shift not found\"\n}",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 2xx\", function () {",
